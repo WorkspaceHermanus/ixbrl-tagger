@@ -1084,6 +1084,8 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
 .dh-name strong{color:#E8ECF4;font-weight:700;}
 .dh-logout{font-size:12px;color:rgba(255,255,255,.28);background:none;border:1px solid rgba(255,255,255,.1);border-radius:6px;cursor:pointer;padding:5px 12px;transition:all .2s;font-family:inherit;}
 .dh-logout:hover{color:#E8ECF4;border-color:rgba(255,255,255,.3);}
+.dh-link{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#18A8C8;background:rgba(24,168,200,.08);border:1px solid rgba(24,168,200,.22);border-radius:6px;padding:5px 12px;text-decoration:none;transition:all .2s;}
+.dh-link:hover{background:rgba(24,168,200,.16);border-color:rgba(24,168,200,.4);color:#3DB8D9;text-decoration:none;}
 .dash-main{max-width:1200px;margin:0 auto;padding:44px 44px 80px;}
 .dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
 .dash-title{font-size:28px;font-weight:900;color:#E8ECF4;letter-spacing:-.5px;}
@@ -1624,6 +1626,10 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
     </div>
     <div class="dh-user">
       <span class="dh-name">Signed in as <strong id="dashUserName">—</strong></span>
+      <a class="dh-link" href="https://mcg-styleforge.vercel.app" target="_blank" rel="noreferrer" title="MCG StyleForge — SAP Disclosure Management template generator (internal tool)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        StyleForge
+      </a>
       <button class="dh-logout" onclick="handleLogout()">Sign out</button>
     </div>
   </header>
