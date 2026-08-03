@@ -4883,6 +4883,11 @@ document.getElementById('pe').value='2024-12-31';
   if(await getUser()){
     document.getElementById('homeView').classList.add('hid');
     await gotoDash();
+  }else{
+    // No session — open the sign-in modal immediately instead of making
+    // people click "Sign In" themselves. Coming from the hub, "Open Tool"
+    // should launch the tool, not a marketing page you have to act on first.
+    openSign();
   }
 })();
 (function(){
