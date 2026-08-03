@@ -4880,6 +4880,16 @@ document.getElementById('pe').value='2024-12-31';
 // PAGE LOAD — route to dashboard if signed in
 // ═══════════════════════════════════════════════════
 (async function(){
+  // Arriving from the MCG Hub with a one-time handoff code? Exchange it for
+  // a real session cookie before checking getUser(), and strip it from the
+  // visible URL either way (it's single-use and dead within 60s regardless).
+  const ssoCode=new URLSearchParams(location.search).get('sso');
+  if(ssoCode){
+    try{
+      await fetch('/api/auth/exchange',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({code:ssoCode})});
+    }catch(e){}
+    history.replaceState(null,'',location.pathname);
+  }
   if(await getUser()){
     document.getElementById('homeView').classList.add('hid');
     await gotoDash();

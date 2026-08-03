@@ -1,7 +1,19 @@
 const db = require('../../lib/db');
 const { verifyPassword, createSession, setSessionCookie } = require('../../lib/auth');
 
+// Only the hub is allowed to call this cross-origin (and only it gets the
+// portable token back in the body - see the X-Hub-Auth check below). A
+// same-origin sign-in from this app's own page never sends that header.
+const ALLOWED_ORIGIN = 'https://mcg-hub-sepia.vercel.app';
+
 module.exports = async (req, res) => {
+  if (req.headers.origin === ALLOWED_ORIGIN) {
+    res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Hub-Auth');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') { res.status(204).end(); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
 
   const { email, password } = req.body || {};
@@ -33,5 +45,7 @@ module.exports = async (req, res) => {
 
   const token = await createSession(user.id, accountId);
   setSessionCookie(res, token);
-  res.status(200).json({ name: user.name, email });
+  const body = { name: user.name, email };
+  if (req.headers['x-hub-auth']) body.token = token;
+  res.status(200).json(body);
 };
