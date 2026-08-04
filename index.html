@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iXBRL Tagger — My Cloud Global</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 340'%3E%3Cg stroke='white' stroke-width='8' stroke-linejoin='miter'%3E%3Cpolygon points='115,225 5,335 225,335' fill='%234BBF6F'/%3E%3Cpolygon points='335,225 225,335 445,335' fill='%234BBF6F'/%3E%3Cpolygon points='225,115 335,225 225,335 115,225' fill='%231A2D52'/%3E%3Cpolygon points='335,5 445,115 335,225 225,115' fill='%233A90C0'/%3E%3Cpolygon points='445,115 555,225 445,335 335,225' fill='%2344BEE2'/%3E%3C/g%3E%3C/svg%3E">
+<title>iXBRL Tagger</title>
+<link rel="icon" type="image/png" href="assets/mcg-icon.png">
+<link rel="apple-touch-icon" href="assets/mcg-icon.png">
 <style>
 /* ═══════════════════════════════════════════════════
    SAP HORIZON DESIGN SYSTEM — MCG BRAND EDITION
@@ -609,7 +610,8 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:linear-gradient(100deg,#0E1E40 0%,#1B3568 45%,#0F6E88 130%);
 }
-.home-backdrop-logo{height:52px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.92;}
+.home-backdrop-badge{width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;margin-bottom:6px;}
+.home-backdrop-logo{height:38px;width:auto;display:block;}
 .home-backdrop-co{font-size:14px;font-weight:800;color:#F5F3EC;letter-spacing:1.5px;}
 .home-backdrop-product{font-size:12.5px;color:rgba(245,243,236,.55);font-weight:500;}
 
@@ -793,7 +795,7 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
     <input class="sign-field" id="siPassword" placeholder="Password" type="password" autocomplete="current-password"/>
     <p class="sign-err hid" id="signErr" style="color:#e5484d;font-size:12px;margin:-4px 0 8px;"></p>
     <button class="sign-btn" id="signBtn" onclick="handleSignIn()">Continue →</button>
-    <p class="sign-note">Your filings are saved securely to your account — pick up any filing from any device.</p>
+    <p class="sign-note">Your filings are saved securely to your account, ready whenever you sign back in.</p>
   </div>
 </div>
 
@@ -835,7 +837,9 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
 <!-- ═══ HOME VIEW (branded backdrop behind the sign-in panel) ══ -->
 <div id="homeView">
   <div class="home-backdrop">
-    <img src="assets/mcg-mark.png" alt="My Cloud Global" class="home-backdrop-logo" />
+    <span class="home-backdrop-badge">
+      <img src="assets/mcg-mark.png" alt="My Cloud Global" class="home-backdrop-logo" />
+    </span>
     <span class="home-backdrop-co">MY CLOUD GLOBAL</span>
     <span class="home-backdrop-product">Tools Hub</span>
   </div>
@@ -852,7 +856,7 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
     </div>
     <div class="dh-user">
       <span class="dh-name">Signed in as <strong id="dashUserName">—</strong></span>
-      <a class="dh-link" href="https://mcg-styleforge.vercel.app" target="_blank" rel="noreferrer" title="MCG StyleForge — SAP Disclosure Management template generator (internal tool)">
+      <a class="dh-link" href="https://mcg-styleforge.vercel.app" target="_blank" rel="noreferrer" title="MCG StyleForge: SAP Disclosure Management template generator (internal tool)">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         StyleForge
       </a>
@@ -1045,7 +1049,7 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
     </select>
   </div>
   <div class="ctx-sep"></div>
-  <div class="cov-pill" id="covPill" onclick="setSbView('status')" title="Tagged coverage — click for status">
+  <div class="cov-pill" id="covPill" onclick="setSbView('status')" title="Tagged coverage, click for status">
     <b id="covPct">0%</b><span>tagged</span>
   </div>
 </div>
@@ -1083,8 +1087,8 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
     <div class="p-hdr">
       <div class="p-title">Taxonomy</div>
       <select class="tax-sel" id="taxSel" onchange="loadBuiltin(this.value)">
-        <option value="">— Select taxonomy —</option>
-        <option value="cipc" selected>CIPC IFRS (SA) — Full</option>
+        <option value="">Select taxonomy…</option>
+        <option value="cipc" selected>CIPC IFRS (SA) · Full</option>
         <option value="ifrs">IFRS 2024</option>
         <option value="usgaap">US-GAAP 2024</option>
         <option value="ukfrs">UK FRS 102</option>
@@ -1433,7 +1437,7 @@ const TAX={
         {id:'DividendsRecognisedAsDistributionsToOwnersOfParent',label:'Dividends paid to owners',t:'monetary'},
         {id:'IncreaseDecreaseThroughTransfersAndOtherChangesEquity',label:'Transfers and other changes',t:'monetary'},
       ]},
-      {label:'Notes — Disclosures',icon:'📝',ch:[
+      {label:'Notes & Disclosures',icon:'📝',ch:[
         {label:'Accounting Policies',ch:[
           {id:'DisclosureOfSummaryOfSignificantAccountingPoliciesExplanatory',label:'Summary of accounting policies',t:'string'},
           {id:'DescriptionOfBasisOfPreparation',label:'Basis of preparation',t:'string'},
@@ -1446,26 +1450,26 @@ const TAX={
           {id:'DescriptionOfAccountingPolicyForInventories',label:'Accounting policy: Inventories',t:'string'},
         ]},
         {label:'PPE Note',ch:[
-          {id:'DisclosureOfDetailedInformationAboutPropertyPlantAndEquipmentExplanatory',label:'PPE — detailed disclosure',t:'string'},
+          {id:'DisclosureOfDetailedInformationAboutPropertyPlantAndEquipmentExplanatory',label:'PPE (detailed disclosure)',t:'string'},
           {id:'AdditionsOtherThanThroughBusinessCombinationsPropertyPlantAndEquipment',label:'Additions to PPE',t:'monetary'},
           {id:'DisposalsPropertyPlantAndEquipment',label:'Disposals of PPE',t:'monetary'},
           {id:'DepreciationPropertyPlantAndEquipment',label:'Depreciation charge for year',t:'monetary'},
           {id:'AccumulatedDepreciationAndAmortisationPropertyPlantAndEquipment',label:'Accumulated depreciation',t:'monetary'},
         ]},
         {label:'Borrowings Note',ch:[
-          {id:'DisclosureOfBorrowingsExplanatory',label:'Borrowings — detailed disclosure',t:'string'},
+          {id:'DisclosureOfBorrowingsExplanatory',label:'Borrowings (detailed disclosure)',t:'string'},
           {id:'Borrowings',label:'Total borrowings',t:'monetary'},
           {id:'ShorttermBorrowings',label:'Short-term borrowings',t:'monetary'},
           {id:'LongtermBorrowings',label:'Long-term borrowings',t:'monetary'},
           {id:'WeightedAverageInterestRateOnBorrowings',label:'Weighted average interest rate',t:'decimal'},
         ]},
         {label:'Revenue Note',ch:[
-          {id:'DisclosureOfRevenueExplanatory',label:'Revenue — detailed disclosure',t:'string'},
+          {id:'DisclosureOfRevenueExplanatory',label:'Revenue (detailed disclosure)',t:'string'},
           {id:'RevenueFromContractsWithCustomers',label:'Revenue from contracts with customers',t:'monetary'},
           {id:'OtherRevenue',label:'Other revenue',t:'monetary'},
         ]},
         {label:'Income Tax Note',ch:[
-          {id:'DisclosureOfIncomeTaxExplanatory',label:'Income tax — detailed disclosure',t:'string'},
+          {id:'DisclosureOfIncomeTaxExplanatory',label:'Income tax (detailed disclosure)',t:'string'},
           {id:'CurrentTaxExpenseIncome',label:'Current tax expense',t:'monetary'},
           {id:'DeferredTaxExpenseIncome',label:'Deferred tax expense',t:'monetary'},
           {id:'ApplicableTaxRate',label:'Applicable tax rate',t:'decimal'},
@@ -1951,7 +1955,7 @@ async function loadDocx(file){
     _applyDocRows(rows,file.name);
     const tbl=rows.filter(r=>!r.meta.isTextBlock&&!r.meta.isSection).length;
     const txt=rows.filter(r=>r.meta.isTextBlock).length;
-    toast('Loaded: '+file.name+' — '+tbl+' table rows, '+txt+' text blocks','ok');
+    toast('Loaded '+file.name+': '+tbl+' table rows, '+txt+' text blocks','ok');
   }catch(e){toast('Word error: '+e.message,'err');}
   finally{busy(false);}
 }
@@ -2141,8 +2145,8 @@ function autoSuggest(){
     autoBtn.textContent=n>0?'✨ '+n+' suggestions':'✨ Auto-suggest';
   }
   renderTable();
-  if(n>0) toast(n+' concepts suggested — review highlights or click "Apply All"','ok');
-  else toast('No matches found — try loading a taxonomy with more concepts','info');
+  if(n>0) toast(n+' concepts suggested, review highlights or click "Apply All"','ok');
+  else toast('No matches found. Try loading a taxonomy with more concepts','info');
 }
 
 function applyAllSuggestions(){
@@ -2277,7 +2281,7 @@ function renderTable(){
       const text=row.cells[0]?.v||'';
       html+=`<div class="t-textblock" data-ri="${ri}">
         <div class="text-block-wrap${tag?' tb-tagged':''}${canTag?' text-block-armed':''}" onclick="textBlockClick(${ri})">
-          <div class="text-block-label">Text Block${canTag?' — click to tag with &quot;'+esc(S.armed.label)+'&quot;':tag?' (tagged)':''}</div>
+          <div class="text-block-label">Text Block${canTag?' (click to tag with &quot;'+esc(S.armed.label)+'&quot;)':tag?' (tagged)':''}</div>
           <div style="white-space:pre-wrap;">${esc(text)}</div>
           ${tag?`<div class="text-block-chip">${esc(tag.concept.prefix+':'+tag.concept.id)}<span class="chip-rm" onclick="event.stopPropagation();removeTag(${ri},0)">x</span></div>`:''}
         </div>
@@ -2440,9 +2444,9 @@ function generate(){
   const ns=S.tax?S.tax.ns:'http://xbrl.ifrs.org/taxonomy/2024-01-01/ifrs-full';
 
   const errs=[],warns=[];
-  if(!entity) warns.push('Entity name is empty — enter company name in the context bar');
+  if(!entity) warns.push('Entity name is empty. Enter company name in the context bar');
   if(!ps||!pe) warns.push('Reporting period dates are not set');
-  if(!S.tags.length){toast('No tags applied yet — tag at least one value first.','warn');return;}
+  if(!S.tags.length){toast('No tags applied yet. Tag at least one value first.','warn');return;}
   const untagged=S.totalNumeric-S.tags.filter(t=>t.isNum).length;
   if(untagged>0) warns.push(untagged+' numeric value(s) are untagged');
 
@@ -2714,7 +2718,7 @@ body.ixv-sb-closed>div:first-child{margin-left:0!important;}
   function fmtPeriod(ctx){
     var ci=CTX[ctx]||{};
     if(ci.instant) return ci.instant;
-    if(ci.start&&ci.end) return ci.start+' – '+ci.end;
+    if(ci.start&&ci.end) return ci.start+' → '+ci.end;
     return ctx||'';
   }
 
@@ -3034,7 +3038,7 @@ body.ixv-sb-closed>div:first-child{margin-left:0!important;}
   updateStep(4,true);
   setSbView('ixbrl');
   populateIxbrlView();
-  toast('iXBRL generated — '+S.tags.length+' facts tagged','ok');
+  toast('iXBRL generated: '+S.tags.length+' facts tagged','ok');
 }
 
 // ═══════════════════════════════════════════════════
@@ -3316,7 +3320,7 @@ async function loadDemoCompany(){
     {cells:[{v:'2.  REVENUE RECOGNITION',raw:'',isNum:false}],meta:{isBold:true}},
     {cells:[{v:'Revenue is recognised when (or as) a performance obligation is satisfied, i.e. when control of the goods or services underlying the particular performance obligation is transferred to the customer. Revenue is measured at the transaction price allocated to the satisfied performance obligation.\n\nRevenue from the sale of goods is recognised at the point in time when control of the goods has transferred to the customer, being when the goods have been shipped or delivered. Revenue from the rendering of services is recognised over time as the services are performed.',raw:'',isNum:false}],meta:{isTextBlock:true}},
     {cells:[{v:'3.  PROPERTY, PLANT AND EQUIPMENT',raw:'',isNum:false}],meta:{isBold:true}},
-    {cells:[{v:'Property, plant and equipment is initially recognised at cost. Subsequent to initial recognition, PPE is measured at cost less accumulated depreciation and impairment losses. Depreciation is recognised on a straight-line basis over the estimated useful lives of assets.\n\nUseful lives: Buildings — 20 to 50 years; Plant and machinery — 5 to 15 years; Furniture and equipment — 3 to 10 years; Motor vehicles — 5 to 8 years.',raw:'',isNum:false}],meta:{isTextBlock:true}},
+    {cells:[{v:'Property, plant and equipment is initially recognised at cost. Subsequent to initial recognition, PPE is measured at cost less accumulated depreciation and impairment losses. Depreciation is recognised on a straight-line basis over the estimated useful lives of assets.\n\nUseful lives: Buildings: 20 to 50 years; Plant and machinery: 5 to 15 years; Furniture and equipment: 3 to 10 years; Motor vehicles: 5 to 8 years.',raw:'',isNum:false}],meta:{isTextBlock:true}},
     {cells:[{v:'4.  GOING CONCERN',raw:'',isNum:false}],meta:{isBold:true}},
     {cells:[{v:'The directors have assessed the ability of the company to continue as a going concern and believe that the preparation of the financial statements on a going concern basis is still appropriate. The company has adequate resources to continue operating for the foreseeable future.',raw:'',isNum:false}],meta:{isTextBlock:true}}
   ];
@@ -3331,7 +3335,7 @@ async function loadDemoCompany(){
   await renderDash();
   // Open it immediately
   await openCompany(id);
-  toast('Demo company loaded — taxonomy still needed','ok');
+  toast('Demo company loaded. Taxonomy still needed','ok');
 }
 
 async function renderDash(){
@@ -3505,7 +3509,7 @@ function recalcAll(){
     });
   });
   if(warns.length) warns.forEach(w=>toast(w,'warn'));
-  else toast('Recalc complete — all totals match','ok');
+  else toast('Recalc complete, all totals match','ok');
 }
 
 // ═══════════════════════════════════════════════════
@@ -3782,11 +3786,11 @@ function renderStatusView(){
 
   // Scoring
   const checks=[
-    {ok:!!entity,warn:false,label:'Entity name',detail:entity||'Missing — enter company name in context bar',action:''},
-    {ok:!!(ps&&pe),warn:false,label:'Reporting period',detail:ps&&pe?ps+' → '+pe:'Missing — set period start and end dates',action:''},
-    {ok:!!S.tax,warn:false,label:'Taxonomy loaded',detail:S.tax?S.tax.name:'No taxonomy — select one in Report Data',action:''},
-    {ok:S.rows.length>0,warn:false,label:'Document uploaded',detail:S.rows.length?S.rows.length+' rows loaded':'No document — upload your AFS (Word/Excel/PDF)',action:''},
-    {ok:S.tags.length>0,warn:false,label:'Tags applied',detail:S.tags.length?S.tags.length+' facts tagged':'No tags yet — arm a concept then click cells to tag',action:''},
+    {ok:!!entity,warn:false,label:'Entity name',detail:entity||'Missing. Enter company name in context bar',action:''},
+    {ok:!!(ps&&pe),warn:false,label:'Reporting period',detail:ps&&pe?ps+' → '+pe:'Missing. Set period start and end dates',action:''},
+    {ok:!!S.tax,warn:false,label:'Taxonomy loaded',detail:S.tax?S.tax.name:'No taxonomy. Select one in Report Data',action:''},
+    {ok:S.rows.length>0,warn:false,label:'Document uploaded',detail:S.rows.length?S.rows.length+' rows loaded':'No document. Upload your AFS (Word/Excel/PDF)',action:''},
+    {ok:S.tags.length>0,warn:false,label:'Tags applied',detail:S.tags.length?S.tags.length+' facts tagged':'No tags yet. Arm a concept then click cells to tag',action:''},
     {ok:coverage>=80,warn:coverage>=40&&coverage<80,label:'Numeric coverage '+coverage+'%',detail:numericTagged+' of '+(S.totalNumeric||0)+' numeric values tagged',action:''},
     {ok:textTagged>0,warn:false,label:'Text blocks tagged',detail:textTagged>0?textTagged+' text blocks tagged':'No text blocks tagged (optional but recommended)',action:'',optional:true},
   ];
