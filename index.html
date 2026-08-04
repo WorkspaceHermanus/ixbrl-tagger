@@ -59,7 +59,7 @@ body{
 }
 
 /* ── VIEW CONTAINERS ───────────────────────────── */
-#homeView{position:fixed;inset:0;overflow-y:auto;background:#fff;z-index:200;}
+#homeView{position:fixed;inset:0;overflow:hidden;z-index:200;}
 #homeView.hid{display:none;}
 #dashView{position:fixed;inset:0;background:#030B19;overflow-y:auto;z-index:200;}
 #dashView.hid{display:none;}
@@ -604,502 +604,20 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
 ::-webkit-scrollbar-thumb{background:#C0C4CC;border-radius:3px;}
 ::-webkit-scrollbar-thumb:hover{background:#989EA8;}
 
-/* ═══════════════════════════════════════════════════
-   HOME / LANDING PAGE — AWARD EDITION
-═══════════════════════════════════════════════════ */
-
-/* Cursor glow */
-#cursor-glow{
-  position:fixed;width:520px;height:520px;
-  background:radial-gradient(circle,rgba(24,168,200,.055) 0%,transparent 65%);
-  border-radius:50%;pointer-events:none;z-index:1;
-  transform:translate(-50%,-50%);
-  transition:left .16s ease,top .16s ease;will-change:left,top;
+/* ═══ HOME BACKDROP (behind the sign-in panel) ══ */
+.home-backdrop{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(100deg,#0E1E40 0%,#1B3568 45%,#0F6E88 130%);
 }
-
-/* ── NAV — floating glass pill, matching pulze.io/new.studio pattern ── */
-.hn{
-  position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:500;
-  width:92%;max-width:1160px;
-  background:rgba(8,15,32,.52);
-  backdrop-filter:blur(20px) saturate(160%);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);
-  border:1px solid rgba(255,255,255,.10);
-  border-radius:20px;
-  box-shadow:0 10px 34px rgba(0,0,0,.35);
-  display:flex;align-items:center;gap:8px;padding:0 24px;height:66px;
-}
-.hn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;margin-right:6px;}
-.hn-logo-badge{
-  height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.hn-logo-badge img{height:100%;width:auto;display:block;}
-.hn-company{font-size:13.5px;font-weight:800;color:#F5F3EC;letter-spacing:.2px;}
-.hn-divider{width:1px;height:14px;background:rgba(255,255,255,.18);margin:0 2px;}
-.hn-product{font-size:13.5px;color:rgba(245,243,236,.55);font-weight:500;}
-.hn-links{display:flex;align-items:center;gap:24px;margin-left:36px;}
-.hn-link{position:relative;font-size:14.5px;color:#F5F3EC;text-decoration:none;padding:6px 0;font-weight:500;background:none;border:none;cursor:pointer;font-family:inherit;}
-.hn-link::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:#18A8C8;transition:right .22s ease;}
-.hn-link:hover::after{right:0;}
-.hn-sp{flex:1;}
-
-/* Tools dropdown */
-.hn-dd{position:relative;}
-.hn-dd-trigger{display:flex;align-items:center;gap:5px;}
-.hn-dd-chev{transition:transform .2s ease;flex-shrink:0;}
-.hn-dd.open .hn-dd-chev{transform:rotate(180deg);}
-.hn-dd-panel{
-  position:absolute;top:calc(100% + 16px);left:50%;
-  transform:translateX(-50%) translateY(-6px);
-  min-width:260px;background:rgba(8,15,32,.97);
-  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
-  border:1px solid rgba(255,255,255,.10);border-radius:14px;
-  padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .18s ease,transform .18s ease,visibility .18s;
-  z-index:600;
-}
-.hn-dd.open .hn-dd-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.hn-dd-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#F5F3EC;transition:background .15s;}
-.hn-dd-item:hover{background:rgba(255,255,255,.07);text-decoration:none;}
-.hn-dd-item-icon{width:26px;height:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
-.hn-dd-item-icon svg{width:100%;height:100%;}
-.hn-dd-item-text{display:flex;flex-direction:column;gap:2px;}
-.hn-dd-item-text strong{font-size:13.5px;font-weight:700;}
-.hn-dd-item-text small{font-size:11.5px;color:rgba(245,243,236,.5);}
-.hn-m-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(245,243,236,.4);padding:10px 4px 2px;}
-.hn-cta{
-  background:#18A8C8;
-  color:#071022;border:none;padding:11px 22px;border-radius:12px;
-  font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
-  display:flex;align-items:center;gap:8px;
-  transition:background .2s ease,transform .2s ease;
-}
-.hn-cta:hover{background:#3DB8D9;transform:translateY(-1px);}
-.hn-cta-arrow{
-  width:18px;height:18px;border-radius:50%;background:rgba(7,16,34,.18);
-  display:flex;align-items:center;justify-content:center;font-size:11px;
-  transition:transform .2s;
-}
-.hn-cta:hover .hn-cta-arrow{transform:translateX(2px);}
-
-.hn-burger{display:none;width:38px;height:38px;flex-shrink:0;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:background .18s;}
-.hn-burger:hover{background:rgba(255,255,255,.12);}
-.hn-burger span{width:16px;height:2px;background:#F5F3EC;border-radius:2px;transition:transform .22s,opacity .18s;}
-.hn-burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
-.hn-burger.open span:nth-child(2){opacity:0;}
-.hn-burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
-
-.hn-mobile-panel{display:none;position:fixed;top:94px;left:4%;right:4%;z-index:499;
-  background:rgba(6,12,26,.90);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.10);border-radius:18px;
-  box-shadow:0 10px 34px rgba(0,0,0,.4);
-  flex-direction:column;gap:2px;padding:10px 20px 18px;}
-.hn-mobile-panel.show{display:flex;}
-.hn-mlink{color:#F5F3EC;text-decoration:none;padding:14px 4px;font-size:16px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.08);}
-.hn-mlink:active{color:#18A8C8;}
-.hn-mcta{margin-top:14px;background:#18A8C8;color:#071022;border:none;padding:15px;border-radius:12px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;}
-
-@media (max-width:860px){
-  .hn{top:12px;width:94%;padding:0 16px;height:60px;border-radius:16px;gap:6px;}
-  .hn-links,.hn-cta{display:none;}
-  .hn-burger{display:flex;}
-}
-@media (max-width:480px){
-  .hn{top:10px;}
-  .hn-company{font-size:12px;}
-  .hn-product{display:none;}
-  .hn-divider{display:none;}
-  .hn-logo-badge{height:28px;}
-  .hn-mobile-panel{top:80px;}
-}
-/* ── HERO ─────────────────────────────────────── */
-.h-hero{
-  background:#030B19;min-height:100vh;
-  display:flex;flex-direction:column;justify-content:center;
-  position:relative;overflow:hidden;
-}
-.hero-inner{
-  display:flex;align-items:center;gap:72px;padding:120px 56px 100px;
-  max-width:1360px;margin:0 auto;width:100%;
-  position:relative;z-index:2;
-}
-
-/* Orb background */
-.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);}
-.orb-1{
-  width:700px;height:700px;
-  background:radial-gradient(circle,rgba(24,168,200,.26),transparent 62%);
-  top:-220px;left:-180px;
-  animation:orbMove1 22s ease-in-out infinite;
-}
-.orb-2{
-  width:600px;height:600px;
-  background:radial-gradient(circle,rgba(43,108,181,.26),transparent 62%);
-  top:30%;right:-220px;
-  animation:orbMove2 28s ease-in-out infinite;
-}
-.orb-3{
-  width:480px;height:480px;
-  background:radial-gradient(circle,rgba(61,184,122,.16),transparent 62%);
-  bottom:-160px;left:38%;
-  animation:orbMove3 20s ease-in-out infinite;
-}
-.hero-dots{
-  position:absolute;inset:0;
-  background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
-  background-size:36px 36px;
-  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 0%,transparent 100%);
-}
-@keyframes orbMove1{0%,100%{transform:translate(0,0);}50%{transform:translate(80px,60px);}}
-@keyframes orbMove2{0%,100%{transform:translate(0,0);}50%{transform:translate(-60px,80px);}}
-@keyframes orbMove3{0%,100%{transform:translate(0,0);}50%{transform:translate(60px,-40px);}}
-
-/* Hero left */
-.hero-l{flex:1;max-width:560px;}
-.h-badge{
-  display:inline-flex;align-items:center;gap:10px;margin-bottom:36px;
-  background:rgba(24,168,200,.07);border:1px solid rgba(24,168,200,.18);
-  border-radius:100px;padding:7px 18px;
-}
-.h-badge-dot{width:7px;height:7px;border-radius:50%;background:#18A8C8;animation:dotPulse 2.2s ease-in-out infinite;}
-@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(24,168,200,.5);}50%{box-shadow:0 0 0 7px rgba(24,168,200,0);}}
-.h-badge-txt{font-size:12px;font-weight:600;color:#18A8C8;letter-spacing:.4px;}
-
-.hero-h1{
-  font-size:clamp(52px,6.5vw,88px);font-weight:900;
-  color:#E8ECF4;line-height:1.02;letter-spacing:-3px;margin-bottom:28px;
-}
-.hero-h1 .block{display:block;}
-.hero-h1 .accent{
-  background:linear-gradient(90deg,#18A8C8 0%,#3DB87A 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-
-.hero-sub{
-  font-size:18px;color:rgba(255,255,255,.44);line-height:1.72;
-  margin-bottom:44px;max-width:440px;
-}
-.hero-acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
-
-.btn-hero-pri{
-  background:linear-gradient(135deg,#18A8C8,#2B6CB5);
-  border:none;color:#fff;padding:15px 32px;border-radius:10px;
-  font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
-  display:flex;align-items:center;gap:10px;
-  transition:all .25s;box-shadow:0 4px 28px rgba(24,168,200,.28);
-}
-.btn-hero-pri:hover{transform:translateY(-2px);box-shadow:0 8px 48px rgba(24,168,200,.48);}
-.btn-pill{
-  display:inline-flex;width:28px;height:28px;border-radius:50%;
-  background:rgba(255,255,255,.18);align-items:center;justify-content:center;
-  font-size:14px;transition:transform .2s;
-}
-.btn-hero-pri:hover .btn-pill{transform:translateX(3px);}
-.btn-hero-sec{
-  background:transparent;border:1px solid rgba(255,255,255,.14);
-  color:rgba(255,255,255,.62);padding:15px 28px;border-radius:10px;
-  font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;
-  transition:all .22s;display:flex;align-items:center;gap:8px;
-}
-.btn-hero-sec:hover{background:rgba(255,255,255,.06);color:#E8ECF4;border-color:rgba(255,255,255,.22);}
-.btn-play{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:9px;}
-
-.hero-trust{display:flex;align-items:center;gap:0;flex-wrap:wrap;}
-.ht-sep{width:1px;height:14px;background:rgba(255,255,255,.1);margin:0 16px;}
-.ht-item{font-size:12px;font-weight:500;color:rgba(255,255,255,.24);}
-
-/* Hero right — 3D mockup */
-.hero-r{flex-shrink:0;position:relative;}
-.mockup-scene{width:540px;}
-.mockup-3d{
-  border-radius:14px;overflow:hidden;
-  transform:perspective(1200px) rotateY(-15deg) rotateX(5deg);
-  transform-origin:center center;
-  transition:transform .6s cubic-bezier(.23,1,.32,1);
-  box-shadow:0 0 0 1px rgba(255,255,255,.05),0 40px 100px rgba(0,0,0,.7),0 0 80px rgba(24,168,200,.06);
-  will-change:transform;
-}
-.mock-shell{background:#0D1626;border-radius:14px;overflow:hidden;}
-.mock-titlebar{
-  height:38px;background:#0A1020;display:flex;align-items:center;
-  padding:0 16px;gap:8px;border-bottom:1px solid rgba(255,255,255,.04);
-}
-.mock-tl{width:11px;height:11px;border-radius:50%;}
-.mock-tb-title{flex:1;text-align:center;font-size:10px;color:rgba(255,255,255,.18);letter-spacing:.3px;}
-.mock-body{display:flex;height:320px;}
-.mock-sidebar{
-  width:140px;background:#09111E;flex-shrink:0;
-  border-right:1px solid rgba(255,255,255,.04);padding:8px 0;overflow:hidden;
-}
-.msi-group{padding:12px 14px 6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.15);}
-.msi{padding:7px 14px;font-size:10px;color:rgba(255,255,255,.28);display:flex;align-items:center;gap:5px;}
-.msi.active{color:#18A8C8;background:rgba(24,168,200,.06);border-left:2px solid #18A8C8;}
-.msi.used{color:rgba(255,255,255,.45);}
-.msi.used::after{content:'·';font-size:16px;color:#3DB87A;line-height:0;margin-left:2px;}
-.mock-main{flex:1;overflow:hidden;background:#0D1626;padding:12px 14px;}
-.mock-tbl-head{display:flex;padding:4px 8px;margin-bottom:4px;}
-.mock-th{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.2);}
-.mrow{display:flex;align-items:center;padding:7px 8px;border-radius:6px;margin-bottom:3px;border-left:2px solid transparent;}
-.mrow.tagged{background:rgba(61,184,122,.04);border-left-color:#3DB87A;}
-.mrow.active{background:rgba(24,168,200,.06);border-left-color:#18A8C8;}
-.mrow-lbl{flex:1;font-size:10px;color:rgba(255,255,255,.5);}
-.mrow-val{font-size:10px;font-family:'Courier New',monospace;color:rgba(255,255,255,.7);font-weight:600;}
-.mrow-chip{font-size:8.5px;font-weight:700;color:#3DB87A;padding:2px 6px;border-radius:100px;background:rgba(61,184,122,.1);white-space:nowrap;}
-.mrow-chip-blue{font-size:8.5px;font-weight:700;color:#18A8C8;padding:2px 6px;border-radius:100px;background:rgba(24,168,200,.1);white-space:nowrap;animation:chipPulse 1.8s ease-in-out infinite;}
-@keyframes chipPulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-
-/* Floating chips around mockup */
-.float-chips{position:absolute;inset:0;pointer-events:none;}
-.fc{
-  position:absolute;background:rgba(5,15,35,.92);
-  border-radius:10px;padding:10px 14px;
-  backdrop-filter:blur(8px);
-  box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);
-  animation:fcFloat 5s ease-in-out infinite;
-}
-.fc-1{top:18%;left:-95px;animation-delay:0s;}
-.fc-2{top:60%;right:-75px;animation-delay:1.8s;}
-.fc-3{bottom:14%;left:-55px;animation-delay:3.2s;}
-@keyframes fcFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-.fc-label{font-size:9px;font-weight:600;color:rgba(255,255,255,.28);margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px;}
-.fc-value{font-size:11px;font-weight:700;color:#18A8C8;}
-.fc-green{color:#3DB87A;}
-
-/* ── MARQUEE ──────────────────────────────────── */
-.marquee-wrap{
-  background:#030B19;overflow:hidden;
-  border-top:1px solid rgba(255,255,255,.04);
-  border-bottom:1px solid rgba(255,255,255,.04);
-}
-.marquee-track{
-  display:flex;padding:18px 0;width:max-content;
-  animation:marqueeScroll 36s linear infinite;
-}
-.marquee-track:hover{animation-play-state:paused;}
-.mi{
-  padding:0 40px;font-size:13px;font-weight:600;letter-spacing:.4px;
-  color:rgba(255,255,255,.17);white-space:nowrap;display:flex;align-items:center;gap:12px;
-}
-.mi-dot{width:3px;height:3px;border-radius:50%;background:rgba(24,168,200,.35);}
-@keyframes marqueeScroll{to{transform:translateX(-50%);}}
-
-/* ── SECTION SHARED ────────────────────────────── */
-.section{padding:100px 56px;}
-.sec-inner{max-width:1200px;margin:0 auto;}
-.eyebrow{
-  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2.5px;
-  color:#18A8C8;margin-bottom:18px;display:flex;align-items:center;gap:12px;
-}
-.eyebrow::before{content:'';width:28px;height:2px;background:linear-gradient(90deg,#18A8C8,transparent);border-radius:2px;}
-.sec-h2{
-  font-size:clamp(32px,4vw,52px);font-weight:900;color:#E8ECF4;
-  line-height:1.1;letter-spacing:-1.5px;margin-bottom:16px;
-}
-.sec-sub{font-size:16px;color:rgba(255,255,255,.38);max-width:460px;line-height:1.75;}
-
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease;}
-.reveal.in{opacity:1;transform:none;}
-.rd1{transition-delay:.08s;}.rd2{transition-delay:.17s;}.rd3{transition-delay:.26s;}.rd4{transition-delay:.35s;}
-
-/* ── TOOLS ────────────────────────────────────── */
-.tools-section{background:#030B19;}
-.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:56px;}
-.tool-card{
-  display:flex;flex-direction:column;align-items:flex-start;
-  background:#070F20;border:1px solid rgba(255,255,255,.06);border-radius:20px;
-  padding:36px 34px;text-decoration:none;position:relative;overflow:hidden;
-  transition:all .3s ease;
-}
-.tool-card::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 0 0,rgba(24,168,200,.08),transparent 65%);
-  opacity:0;transition:opacity .35s;
-}
-.tool-card:hover{border-color:rgba(24,168,200,.28);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.4);text-decoration:none;}
-.tool-card:hover::before{opacity:1;}
-.tool-card-icon{
-  width:48px;height:32px;display:flex;align-items:center;justify-content:center;
-  margin-bottom:20px;position:relative;
-}
-.tool-card-icon svg{width:100%;height:100%;}
-.tool-card-tag{
-  position:absolute;top:34px;right:34px;font-size:10.5px;font-weight:800;letter-spacing:.5px;
-  color:#3DB87A;background:rgba(61,184,122,.1);border:1px solid rgba(61,184,122,.22);
-  padding:3px 10px;border-radius:100px;
-}
-.tool-card-h{font-size:21px;font-weight:800;color:#E8ECF4;margin:0 0 10px;position:relative;}
-.tool-card-p{font-size:14px;color:rgba(255,255,255,.4);line-height:1.7;margin:0 0 22px;position:relative;}
-.tool-card-cta{
-  display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#18A8C8;
-  margin-top:auto;position:relative;
-}
-.tool-card-arrow{transition:transform .2s ease;}
-.tool-card:hover .tool-card-arrow{transform:translateX(4px);}
-@media (max-width:768px){
-  .tools-grid{grid-template-columns:1fr;}
-}
-
-/* ── FEATURES ─────────────────────────────────── */
-.feat-section{background:#030B19;}
-.feat-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:1px;background:rgba(255,255,255,.04);
-  border-radius:20px;overflow:hidden;margin-top:64px;
-}
-.feat-card{
-  background:#07101F;padding:48px 44px;
-  position:relative;overflow:hidden;transition:background .3s;
-}
-.feat-card::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 0 0,rgba(24,168,200,.07),transparent 65%);
-  opacity:0;transition:opacity .35s;
-}
-.feat-card:hover{background:#0A1428;}
-.feat-card:hover::before{opacity:1;}
-.fc-num{
-  font-size:80px;font-weight:900;line-height:.9;
-  color:rgba(255,255,255,.025);letter-spacing:-4px;
-  margin-bottom:-12px;font-variant-numeric:tabular-nums;
-}
-.fc-icon{width:36px;height:36px;margin-bottom:22px;display:block;color:#18A8C8;}
-.fc-icon svg{width:100%;height:100%;}
-.fc-h{font-size:21px;font-weight:800;color:#E8ECF4;margin-bottom:12px;}
-.fc-p{font-size:14px;color:rgba(255,255,255,.38);line-height:1.75;}
-.feat-card.bt{border-top:1px solid rgba(255,255,255,.04);}
-/* ── STATS ──────────────────────────────────────── */
-.stats-section{
-  background:#030B19;
-  border-bottom:1px solid rgba(255,255,255,.04);
-  padding:72px 56px;
-}
-.stats-inner{
-  max-width:1100px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(4,1fr);
-}
-.stat-item{
-  text-align:center;padding:0 32px;
-  border-right:1px solid rgba(255,255,255,.055);
-}
-.stat-item:last-child{border-right:none;}
-.stat-num{
-  font-size:clamp(44px,4.5vw,68px);font-weight:900;letter-spacing:-2px;
-  line-height:1.05;margin-bottom:10px;
-  background:linear-gradient(135deg,#18A8C8 0%,#3DB87A 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.stat-lbl{font-size:13px;font-weight:500;color:rgba(255,255,255,.32);letter-spacing:.3px;}
-.feat-card.bl{border-left:1px solid rgba(255,255,255,.04);}
-
-/* ── HOW IT WORKS ─────────────────────────────── */
-.steps-section{
-  background:#05101F;
-  border-top:1px solid rgba(255,255,255,.035);
-  border-bottom:1px solid rgba(255,255,255,.035);
-}
-.steps-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:0;margin-top:64px;position:relative;
-}
-.steps-grid::after{
-  content:'';position:absolute;top:27px;left:12%;right:12%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(24,168,200,.25),rgba(59,120,196,.25),transparent);
-}
-.step-card{padding:0 28px;text-align:center;display:flex;flex-direction:column;align-items:center;}
-.step-num{
-  width:54px;height:54px;border-radius:50%;
-  background:rgba(24,168,200,.07);border:1px solid rgba(24,168,200,.2);
-  color:#18A8C8;font-size:18px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:24px;position:relative;z-index:1;transition:all .3s;
-}
-.step-card:hover .step-num{background:rgba(24,168,200,.14);box-shadow:0 0 32px rgba(24,168,200,.25);}
-.step-h{font-size:16px;font-weight:800;color:#E8ECF4;margin-bottom:10px;}
-.step-p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7;}
-
-/* ── TAXONOMIES ────────────────────────────────── */
-.tax-section{background:#030B19;}
-.tax-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px;}
-.tax-card{
-  background:#070F20;border:1px solid rgba(255,255,255,.055);
-  border-radius:18px;padding:38px 34px;
-  transition:all .3s;display:flex;flex-direction:column;gap:14px;
-}
-.tax-card:hover{border-color:rgba(255,255,255,.1);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4);}
-.tc-icon{width:40px;height:40px;display:block;margin-bottom:4px;}
-.tc-icon svg{width:100%;height:100%;}
-.tc-pill{
-  display:inline-block;padding:4px 14px;border-radius:100px;
-  font-size:11px;font-weight:800;letter-spacing:.5px;
-}
-.tc-pill.teal{background:rgba(24,168,200,.09);color:#18A8C8;border:1px solid rgba(24,168,200,.18);}
-.tc-pill.blue{background:rgba(59,120,196,.09);color:#3B78C4;border:1px solid rgba(59,120,196,.18);}
-.tc-pill.green{background:rgba(61,184,122,.09);color:#3DB87A;border:1px solid rgba(61,184,122,.18);}
-.tax-card h3{font-size:19px;font-weight:800;color:#E8ECF4;line-height:1.25;}
-.tax-card p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7;flex:1;}
-.tc-meta{font-size:11px;color:rgba(255,255,255,.18);}
-
-/* ── RECENT SESSIONS ───────────────────────────── */
-.rec-section{background:#05101F;border-top:1px solid rgba(255,255,255,.035);}
-.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:36px;}
-.rec-card{
-  background:#080F1C;border:1px solid rgba(255,255,255,.055);
-  border-radius:14px;padding:22px;cursor:pointer;transition:all .25s;
-}
-.rec-card:hover{border-color:rgba(24,168,200,.25);box-shadow:0 0 32px rgba(24,168,200,.06);}
-.rec-entity{font-size:16px;font-weight:800;color:#E8ECF4;}
-.rec-meta{font-size:12px;color:rgba(255,255,255,.28);margin-top:4px;}
-.rec-tags{
-  display:inline-flex;align-items:center;gap:5px;margin-top:10px;
-  font-size:11px;font-weight:700;color:#3DB87A;
-  background:rgba(61,184,122,.08);padding:3px 10px;border-radius:100px;
-}
-.rec-empty{font-size:14px;color:rgba(255,255,255,.18);padding:48px 0;text-align:center;}
-
-/* ── CTA ───────────────────────────────────────── */
-.cta-section{
-  background:#030B19;padding:130px 56px;text-align:center;
-  position:relative;overflow:hidden;
-}
-.cta-orb{
-  position:absolute;width:900px;height:500px;
-  background:radial-gradient(ellipse,rgba(24,168,200,.07) 0%,transparent 70%);
-  left:50%;bottom:-250px;transform:translateX(-50%);pointer-events:none;
-}
-.cta-section h2{
-  font-size:clamp(40px,5.5vw,70px);font-weight:900;color:#E8ECF4;
-  letter-spacing:-2.5px;line-height:1.05;margin-bottom:18px;position:relative;z-index:1;
-}
-.cta-section p{font-size:18px;color:rgba(255,255,255,.38);margin-bottom:44px;position:relative;z-index:1;}
-.cta-acts{display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:1;}
-
-/* ── FOOTER ────────────────────────────────────── */
-.h-foot{
-  background:#020810;padding:40px 56px;
-  display:flex;align-items:center;justify-content:space-between;
-  border-top:1px solid rgba(255,255,255,.04);flex-wrap:wrap;gap:20px;
-}
-.hf-left{display:flex;align-items:center;gap:14px;}
-.hf-copy{font-size:12px;color:rgba(255,255,255,.18);}
-.hf-links{display:flex;gap:28px;}
-.hf-link{font-size:12px;color:rgba(255,255,255,.22);text-decoration:none;transition:color .2s;}
-.hf-link:hover{color:rgba(255,255,255,.5);}
-
-/* ═══ DEMO VIDEO MODAL ══════════════════════════ */
-.demo-ov{position:fixed;inset:0;z-index:9100;background:rgba(3,11,25,.9);backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:center;padding:40px;}
-.demo-ov.hid{display:none;}
-.demo-panel{width:min(1100px,100%);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 50px 100px rgba(0,0,0,.65);position:relative;border:1px solid rgba(255,255,255,.08);}
-.demo-panel video{display:block;width:100%;height:auto;}
-.demo-close{position:absolute;top:14px;right:14px;z-index:2;background:rgba(10,14,26,.65);border:1px solid rgba(255,255,255,.22);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;backdrop-filter:blur(6px);}
-.demo-close:hover{background:rgba(10,14,26,.9);}
+.home-backdrop-logo{height:52px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.92;}
+.home-backdrop-co{font-size:14px;font-weight:800;color:#F5F3EC;letter-spacing:1.5px;}
+.home-backdrop-product{font-size:12.5px;color:rgba(245,243,236,.55);font-weight:500;}
 
 /* ═══ SIGN MODAL ════════════════════════════════ */
-.sign-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,11,25,.85);backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:center;}
+.sign-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,11,25,.55);backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:center;}
 .sign-ov.hid{display:none;}
-.sign-panel{background:#07101F;border:1px solid rgba(255,255,255,.08);border-radius:20px;width:420px;padding:44px 48px 48px;box-shadow:0 40px 80px rgba(0,0,0,.6);position:relative;}
+.sign-panel{background:#07101F;border:1px solid rgba(255,255,255,.08);border-radius:20px;width:420px;padding:44px 48px 48px;box-shadow:0 40px 80px rgba(0,0,0,.6);position:relative;overflow:hidden;}
+.sign-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(120deg,#1B3568,#18A8C8);}
 .sign-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:28px;}
 .sign-logo{height:24px;width:auto;display:block;}
 .sign-co{font-size:12px;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:.6px;}
@@ -1111,8 +629,8 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
 .sign-field{width:100%;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#E8ECF4;font-size:14px;outline:none;transition:border-color .2s;box-sizing:border-box;font-family:inherit;}
 .sign-field:focus{border-color:rgba(24,168,200,.5);}
 .sign-field::placeholder{color:rgba(255,255,255,.22);}
-.sign-btn{width:100%;padding:13px;margin-top:6px;background:linear-gradient(135deg,#18A8C8,#3B78C4);border:none;border-radius:8px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;letter-spacing:.2px;font-family:inherit;}
-.sign-btn:hover{opacity:.86;}
+.sign-btn{width:100%;padding:13px;margin-top:6px;background:linear-gradient(120deg,#1B3568,#18A8C8);border:none;border-radius:8px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.2px;font-family:inherit;box-shadow:0 6px 16px -6px rgba(24,168,200,.45);}
+.sign-btn:hover{background:linear-gradient(120deg,#142B55,#128AA6);box-shadow:0 8px 22px -6px rgba(24,168,200,.6);}
 .sign-note{font-size:11px;color:rgba(255,255,255,.2);text-align:center;margin-top:16px;line-height:1.6;}
 .sign-close{position:absolute;top:16px;right:18px;background:none;border:none;color:rgba(255,255,255,.28);font-size:22px;cursor:pointer;line-height:1;padding:4px 6px;}
 .sign-close:hover{color:rgba(255,255,255,.7);}
@@ -1132,13 +650,14 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
 .nc-foot{display:flex;gap:10px;margin-top:24px;}
 .nc-cancel{flex:1;padding:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;color:rgba(255,255,255,.4);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;}
 .nc-cancel:hover{background:rgba(255,255,255,.08);color:#E8ECF4;}
-.nc-create{flex:2;padding:12px;background:linear-gradient(135deg,#18A8C8,#3B78C4);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .2s;font-family:inherit;}
-.nc-create:hover{opacity:.86;}
+.nc-create{flex:2;padding:12px;background:linear-gradient(120deg,#1B3568,#18A8C8);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;box-shadow:0 6px 16px -6px rgba(24,168,200,.4);}
+.nc-create:hover{background:linear-gradient(120deg,#142B55,#128AA6);box-shadow:0 8px 22px -6px rgba(24,168,200,.55);}
 .nc-close{position:absolute;top:16px;right:18px;background:none;border:none;color:rgba(255,255,255,.28);font-size:22px;cursor:pointer;line-height:1;padding:4px 6px;}
 .nc-close:hover{color:rgba(255,255,255,.7);}
 
 /* ═══ DASHBOARD VIEW ════════════════════════════ */
 .dh{position:sticky;top:0;z-index:50;background:rgba(3,11,25,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.055);display:flex;align-items:center;padding:0 44px;height:60px;gap:16px;}
+.dh::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1B3568,#18A8C8);}
 .dh-brand{display:flex;align-items:center;gap:10px;flex:1;}
 .dh-logo{height:22px;width:auto;display:block;}
 .dh-co{font-size:12px;font-weight:800;color:#E8ECF4;letter-spacing:.2px;}
@@ -1260,16 +779,6 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
 </head>
 <body>
 
-<!-- ═══ DEMO VIDEO MODAL ══════════════════════════ -->
-<div class="demo-ov hid" id="demoOv" onclick="demoOvClick(event)">
-  <div class="demo-panel">
-    <button class="demo-close" onclick="closeDemo()">×</button>
-    <video id="demoVideo" playsinline preload="none">
-      <source src="/demo.mp4" type="video/mp4">
-    </video>
-  </div>
-</div>
-
 <!-- ═══ SIGN MODAL ════════════════════════════════ -->
 <div class="sign-ov hid" id="signOv" onclick="signOvClick(event)">
   <div class="sign-panel">
@@ -1323,391 +832,13 @@ td.sel-cell{outline:2px solid var(--sap-brand)!important;outline-offset:-2px;}
   </div>
 </div>
 
-<!-- ═══ HOME VIEW ══════════════════════════════════ -->
+<!-- ═══ HOME VIEW (branded backdrop behind the sign-in panel) ══ -->
 <div id="homeView">
-<div id="cursor-glow"></div>
-
-<!-- NAV -->
-<nav class="hn">
-  <a class="hn-brand" href="#" onclick="return false;">
-    <span class="hn-logo-badge">
-      <img src="assets/mcg-mark.png" alt="My Cloud Global" />
-    </span>
-    <span class="hn-company">MY CLOUD GLOBAL</span>
-    <span class="hn-divider"></span>
-    <span class="hn-product">Tools Hub</span>
-  </a>
-  <div class="hn-links">
-    <div class="hn-dd" id="hnToolsDd">
-      <button class="hn-link hn-dd-trigger" onclick="toggleToolsDd(event)" aria-haspopup="true" aria-expanded="false">
-        Tools
-        <svg class="hn-dd-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-      <div class="hn-dd-panel" id="hnToolsPanel">
-        <a class="hn-dd-item" href="#" onclick="closeToolsDd();openSignOrDash();return false;">
-          <span class="hn-dd-item-icon">
-            <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg"><g stroke="#050B18" stroke-width="10" stroke-linejoin="miter"><polygon points="115,225 5,335 225,335" fill="#4BBF6F"/><polygon points="335,225 225,335 445,335" fill="#4BBF6F"/><polygon points="225,115 335,225 225,335 115,225" fill="#1A2D52"/><polygon points="335,5 445,115 335,225 225,115" fill="#3A90C0"/><polygon points="445,115 555,225 445,335 335,225" fill="#44BEE2"/></g></svg>
-          </span>
-          <span class="hn-dd-item-text"><strong>iXBRL Tagger</strong><small>Tag &amp; export financial statements</small></span>
-        </a>
-        <a class="hn-dd-item" href="https://mcg-styleforge.vercel.app" target="_blank" rel="noreferrer">
-          <span class="hn-dd-item-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#18A8C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </span>
-          <span class="hn-dd-item-text"><strong>StyleForge</strong><small>AFS PDF → SAP DM templates</small></span>
-        </a>
-      </div>
-    </div>
-    <a class="hn-link" href="#how-it-works">How it Works</a>
+  <div class="home-backdrop">
+    <img src="assets/mcg-mark.png" alt="My Cloud Global" class="home-backdrop-logo" />
+    <span class="home-backdrop-co">MY CLOUD GLOBAL</span>
+    <span class="home-backdrop-product">Tools Hub</span>
   </div>
-  <div class="hn-sp"></div>
-  <button class="hn-cta" onclick="openSignOrDash()">
-    Sign In
-    <span class="hn-cta-arrow">›</span>
-  </button>
-  <button class="hn-burger" id="hnBurger" onclick="toggleMobileNav()" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="hn-mobile-panel" id="hnMobilePanel">
-  <div class="hn-m-label">Tools</div>
-  <a class="hn-mlink" href="#" onclick="closeMobileNav();openSignOrDash();return false;">iXBRL Tagger</a>
-  <a class="hn-mlink" href="https://mcg-styleforge.vercel.app" target="_blank" rel="noreferrer">StyleForge</a>
-  <a class="hn-mlink" href="#how-it-works" onclick="closeMobileNav()">How it Works</a>
-  <button class="hn-mcta" onclick="closeMobileNav();openSignOrDash()">Sign In</button>
-</div>
-
-<!-- HERO -->
-<section class="h-hero">
-  <div class="hero-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="hero-dots"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-l">
-      <div class="h-badge">
-        <div class="h-badge-dot"></div>
-        <span class="h-badge-txt">Internal · My Cloud Global</span>
-      </div>
-      <h1 class="hero-h1">
-        <span class="block">Our internal</span>
-        <span class="block accent">toolkit.</span>
-      </h1>
-      <p class="hero-sub">A growing set of tools built to help us move faster for clients — starting with iXBRL tagging and SAP Disclosure Management templating. Built by us, for us.</p>
-      <div class="hero-acts">
-        <button class="btn-hero-pri" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
-          Explore Tools
-          <span class="btn-pill">→</span>
-        </button>
-        <button class="btn-hero-sec" onclick="openSignOrDash()">
-          Sign In to iXBRL Tagger
-        </button>
-      </div>
-      <div class="hero-trust">
-        <span class="ht-item">iXBRL Tagger</span>
-        <span class="ht-sep"></span>
-        <span class="ht-item">StyleForge</span>
-        <span class="ht-sep"></span>
-        <span class="ht-item">More tools soon</span>
-      </div>
-    </div>
-    <div class="hero-r">
-      <div class="float-chips">
-        <div class="fc fc-1">
-          <div class="fc-label">Concept tagged</div>
-          <div class="fc-value">ifrs-full:Revenue ✓</div>
-        </div>
-        <div class="fc fc-2">
-          <div class="fc-label">Auto-suggested</div>
-          <div class="fc-value">12 concepts matched</div>
-        </div>
-        <div class="fc fc-3">
-          <div class="fc-label">Export ready</div>
-          <div class="fc-value fc-green">iXBRL .html ↓</div>
-        </div>
-      </div>
-      <div class="mockup-scene">
-        <div class="mockup-3d" id="mockup3d">
-          <div class="mock-shell">
-            <div class="mock-titlebar">
-              <div class="mock-tl" style="background:#FF5F56"></div>
-              <div class="mock-tl" style="background:#FFBD2E"></div>
-              <div class="mock-tl" style="background:#27C93F"></div>
-              <span class="mock-tb-title">MCG iXBRL Tagger — Acme Corp · Income Statement 2024</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-sidebar">
-                <div class="msi-group">IFRS 2024</div>
-                <div class="msi active used">Revenue</div>
-                <div class="msi used">Cost of sales</div>
-                <div class="msi used">Gross profit</div>
-                <div class="msi">Admin exp.</div>
-                <div class="msi used">Oper. profit</div>
-                <div class="msi">Finance costs</div>
-                <div class="msi used">Profit b/tax</div>
-              </div>
-              <div class="mock-main">
-                <div class="mock-tbl-head">
-                  <span class="mock-th" style="flex:1">Line item</span>
-                  <span class="mock-th" style="width:80px;text-align:right">2024 (R'000)</span>
-                </div>
-                <div class="mrow tagged">
-                  <span class="mrow-lbl">Revenue</span>
-                  <span class="mrow-chip">● Revenue</span>
-                </div>
-                <div class="mrow tagged">
-                  <span class="mrow-lbl">Cost of sales</span>
-                  <span class="mrow-chip">● CostOfSales</span>
-                </div>
-                <div class="mrow tagged">
-                  <span class="mrow-lbl">Gross profit</span>
-                  <span class="mrow-chip">● GrossProfit</span>
-                </div>
-                <div class="mrow active">
-                  <span class="mrow-lbl">Administrative exp.</span>
-                  <span class="mrow-chip-blue">← tagging…</span>
-                </div>
-                <div class="mrow tagged">
-                  <span class="mrow-lbl">Operating profit</span>
-                  <span class="mrow-chip">● OperatingProfit</span>
-                </div>
-                <div class="mrow">
-                  <span class="mrow-lbl">Finance costs</span>
-                  <span class="mrow-val">(2,100)</span>
-                </div>
-                <div class="mrow tagged">
-                  <span class="mrow-lbl">Profit before tax</span>
-                  <span class="mrow-chip">● ProfitBeforeTax</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section id="tools" class="section tools-section">
-  <div class="sec-inner">
-    <div class="reveal">
-      <div class="eyebrow">The Toolkit</div>
-      <h2 class="sec-h2">Two tools. More on the way.</h2>
-      <p class="sec-sub">Everything here runs in the browser and is built specifically for how we work with clients.</p>
-    </div>
-    <div class="tools-grid">
-      <a class="tool-card reveal rd1" href="#" onclick="openSignOrDash();return false;">
-        <div class="tool-card-icon">
-          <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg"><g stroke="#050B18" stroke-width="8" stroke-linejoin="miter"><polygon points="115,225 5,335 225,335" fill="#4BBF6F"/><polygon points="335,225 225,335 445,335" fill="#4BBF6F"/><polygon points="225,115 335,225 225,335 115,225" fill="#1A2D52"/><polygon points="335,5 445,115 335,225 225,115" fill="#3A90C0"/><polygon points="445,115 555,225 445,335 335,225" fill="#44BEE2"/></g></svg>
-        </div>
-        <span class="tool-card-tag">Live</span>
-        <h3 class="tool-card-h">iXBRL Tagger</h3>
-        <p class="tool-card-p">Tag IFRS, US-GAAP and UK FRS 102 financial statements and generate compliant iXBRL filings in minutes.</p>
-        <span class="tool-card-cta">Open iXBRL Tagger <span class="tool-card-arrow">→</span></span>
-      </a>
-      <a class="tool-card reveal rd2" href="https://mcg-styleforge.vercel.app" target="_blank" rel="noreferrer">
-        <div class="tool-card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#18A8C8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
-        </div>
-        <span class="tool-card-tag">Live</span>
-        <h3 class="tool-card-h">StyleForge</h3>
-        <p class="tool-card-p">Turn a client AFS PDF into a reviewed SAP Disclosure Management template set — Default.dotx, Master, Style Guide and WDT.</p>
-        <span class="tool-card-cta">Open StyleForge <span class="tool-card-arrow">→</span></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-section">
-  <div class="stats-inner">
-    <div class="stat-item">
-      <div class="stat-num">3</div>
-      <div class="stat-lbl">Reporting Frameworks</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">500+</div>
-      <div class="stat-lbl">Taxonomy Concepts</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">0</div>
-      <div class="stat-lbl">Data Uploads Required</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">100%</div>
-      <div class="stat-lbl">Encrypted &amp; Account-Secured</div>
-    </div>
-  </div>
-</div>
-
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="mi"><span class="mi-dot"></span>IFRS 2024 Taxonomy</span>
-    <span class="mi"><span class="mi-dot"></span>US-GAAP 2024</span>
-    <span class="mi"><span class="mi-dot"></span>UK FRS 102</span>
-    <span class="mi"><span class="mi-dot"></span>SAP Silver Partner</span>
-    <span class="mi"><span class="mi-dot"></span>Cloud-synced filings</span>
-    <span class="mi"><span class="mi-dot"></span>Excel &amp; CSV native</span>
-    <span class="mi"><span class="mi-dot"></span>Smart auto-suggest</span>
-    <span class="mi"><span class="mi-dot"></span>One-click export</span>
-    <span class="mi"><span class="mi-dot"></span>EDGAR compliant</span>
-    <span class="mi"><span class="mi-dot"></span>Companies House</span>
-    <span class="mi"><span class="mi-dot"></span>IFRS 2024 Taxonomy</span>
-    <span class="mi"><span class="mi-dot"></span>US-GAAP 2024</span>
-    <span class="mi"><span class="mi-dot"></span>UK FRS 102</span>
-    <span class="mi"><span class="mi-dot"></span>SAP Silver Partner</span>
-    <span class="mi"><span class="mi-dot"></span>Cloud-synced filings</span>
-    <span class="mi"><span class="mi-dot"></span>Excel &amp; CSV native</span>
-    <span class="mi"><span class="mi-dot"></span>Smart auto-suggest</span>
-    <span class="mi"><span class="mi-dot"></span>One-click export</span>
-    <span class="mi"><span class="mi-dot"></span>EDGAR compliant</span>
-    <span class="mi"><span class="mi-dot"></span>Companies House</span>
-  </div>
-</div>
-
-<!-- FEATURES -->
-<section id="features" class="section feat-section">
-  <div class="sec-inner">
-    <div class="reveal">
-      <div class="eyebrow">Why MCG iXBRL Tagger</div>
-      <h2 class="sec-h2">Built for the people<br>who file the reports.</h2>
-      <p class="sec-sub">Enterprise-grade accuracy, zero setup. Everything you need, nothing you don't.</p>
-    </div>
-    <div class="feat-grid">
-      <div class="feat-card reveal rd1">
-        <div class="fc-num">01</div>
-        <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-        <div class="fc-h">3 Taxonomies, Pre-loaded</div>
-        <p class="fc-p">IFRS 2024, US-GAAP 2024 and UK FRS 102 are embedded and ready — no taxonomy packages to download or install.</p>
-      </div>
-      <div class="feat-card bl reveal rd2">
-        <div class="fc-num">02</div>
-        <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div>
-        <div class="fc-h">Excel &amp; CSV Native</div>
-        <p class="fc-p">Upload any .xlsx or .csv financial statement. Multi-sheet workbooks supported. Values are parsed instantly, client-side.</p>
-      </div>
-      <div class="feat-card bt reveal rd3">
-        <div class="fc-num">03</div>
-        <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
-        <div class="fc-h">Smart Auto-Suggest</div>
-        <p class="fc-p">Fuzzy label matching reads your row descriptions and proposes the correct taxonomy concept — accept all with one click.</p>
-      </div>
-      <div class="feat-card bt bl reveal rd4">
-        <div class="fc-num">04</div>
-        <div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-        <div class="fc-h">One-Click iXBRL Export</div>
-        <p class="fc-p">Generates a fully compliant inline XBRL .html document ready for EDGAR, Companies House or your regulatory portal.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how-it-works" class="section steps-section">
-  <div class="sec-inner">
-    <div class="reveal" style="text-align:center">
-      <div class="eyebrow" style="justify-content:center;display:flex;">How it works</div>
-      <h2 class="sec-h2" style="text-align:center;">Four steps to compliant iXBRL</h2>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card reveal rd1">
-        <div class="step-num">1</div>
-        <div class="step-h">Select Taxonomy</div>
-        <p class="step-p">Choose IFRS 2024, US-GAAP 2024 or UK FRS 102. The full concept tree loads in milliseconds.</p>
-      </div>
-      <div class="step-card reveal rd2">
-        <div class="step-num">2</div>
-        <div class="step-h">Upload Document</div>
-        <p class="step-p">Drop your AFS as Excel, Word (.docx) or PDF. Parsed entirely in the browser — your numbers stay private.</p>
-      </div>
-      <div class="step-card reveal rd3">
-        <div class="step-num">3</div>
-        <div class="step-h">Tag Concepts</div>
-        <p class="step-p">Select a concept, click a cell to tag it. Or run Auto-Suggest to map the whole document at once.</p>
-      </div>
-      <div class="step-card reveal rd4">
-        <div class="step-num">4</div>
-        <div class="step-h">Export iXBRL</div>
-        <p class="step-p">Hit Generate — download a standards-compliant .html filing ready for regulatory submission.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TAXONOMIES -->
-<section id="taxonomies" class="section tax-section">
-  <div class="sec-inner">
-    <div class="reveal">
-      <div class="eyebrow">Reporting Standards</div>
-      <h2 class="sec-h2">Three frameworks.<br>Zero configuration.</h2>
-      <p class="sec-sub">All taxonomy data is built in. Switch between standards in one click.</p>
-    </div>
-    <div class="tax-cards">
-      <div class="tax-card reveal rd1">
-        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#18A8C8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
-        <span class="tc-pill teal">IFRS 2024</span>
-        <h3>International Financial Reporting Standards</h3>
-        <p>Full IFRS taxonomy covering Statement of Financial Position, Profit or Loss, Cash Flows and comprehensive income — used in 140+ countries.</p>
-        <div class="tc-meta">Maintained by IASB · iXBRL 1.1</div>
-      </div>
-      <div class="tax-card reveal rd2">
-        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#3B78C4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
-        <span class="tc-pill blue">US-GAAP 2024</span>
-        <h3>US Generally Accepted Accounting Principles</h3>
-        <p>SEC/EDGAR compliant taxonomy covering Balance Sheet, Income Statement and Cash Flow concepts for US public filings.</p>
-        <div class="tc-meta">Maintained by FASB · EDGAR-ready</div>
-      </div>
-      <div class="tax-card reveal rd3">
-        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#3DB87A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <span class="tc-pill green">UK FRS 102</span>
-        <h3>UK Financial Reporting Standard 102</h3>
-        <p>Companies House and HMRC iXBRL taxonomy for UK entities reporting under FRS 102 and small company regimes.</p>
-        <div class="tc-meta">Companies House · HMRC iXBRL</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-orb"></div>
-  <h2>Ready to file?</h2>
-  <p>Sign in to your MCG account — your filings are saved securely and ready whenever you are.</p>
-  <div class="cta-acts">
-    <button class="btn-hero-pri" onclick="openSignOrDash()">
-      Sign In
-      <span class="btn-pill">→</span>
-    </button>
-    <button class="btn-hero-sec" onclick="gotoApp('sample')">
-      <span class="btn-play">▶</span>
-      Try sample data
-    </button>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="h-foot">
-  <div class="hf-left">
-    <svg viewBox="0 0 560 340" width="37" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g stroke="white" stroke-width="8" stroke-linejoin="miter" opacity=".55">
-        <polygon points="115,225 5,335 225,335" fill="#4BBF6F"/>
-        <polygon points="335,225 225,335 445,335" fill="#4BBF6F"/>
-        <polygon points="225,115 335,225 225,335 115,225" fill="#1A2D52"/>
-        <polygon points="335,5 445,115 335,225 225,115" fill="#3A90C0"/>
-        <polygon points="445,115 555,225 445,335 335,225" fill="#44BEE2"/>
-      </g>
-    </svg>
-    <span class="hf-copy">My Cloud Global © 2026 · Internal Tools</span>
-  </div>
-  <div class="hf-links">
-    <a class="hf-link" href="https://mycloudglobal.com" target="_blank" rel="noopener">mycloudglobal.com</a>
-  </div>
-</footer>
-
 </div><!-- /homeView -->
 
 <!-- ═══ DASHBOARD VIEW ══════════════════════════════ -->
@@ -3948,57 +3079,6 @@ function openSign(){
   setTimeout(()=>document.getElementById('siEmail').focus(),120);
 }
 
-// ═══════════════════════════════════════════════════
-// MOBILE NAV
-// ═══════════════════════════════════════════════════
-function toggleMobileNav(){
-  const panel=document.getElementById('hnMobilePanel');
-  const burger=document.getElementById('hnBurger');
-  const open=panel.classList.toggle('show');
-  burger.classList.toggle('open',open);
-  burger.setAttribute('aria-expanded',open?'true':'false');
-}
-function closeMobileNav(){
-  document.getElementById('hnMobilePanel').classList.remove('show');
-  const burger=document.getElementById('hnBurger');
-  burger.classList.remove('open');
-  burger.setAttribute('aria-expanded','false');
-}
-
-// ═══════════════════════════════════════════════════
-// NAV — TOOLS DROPDOWN
-// ═══════════════════════════════════════════════════
-function toggleToolsDd(e){
-  e.stopPropagation();
-  const dd=document.getElementById('hnToolsDd');
-  const open=dd.classList.toggle('open');
-  dd.querySelector('.hn-dd-trigger').setAttribute('aria-expanded',open?'true':'false');
-}
-function closeToolsDd(){
-  const dd=document.getElementById('hnToolsDd');
-  dd?.classList.remove('open');
-  dd?.querySelector('.hn-dd-trigger')?.setAttribute('aria-expanded','false');
-}
-document.addEventListener('click',(e)=>{
-  const dd=document.getElementById('hnToolsDd');
-  if(dd && !dd.contains(e.target)) closeToolsDd();
-});
-
-// ═══════════════════════════════════════════════════
-// DEMO VIDEO MODAL
-// ═══════════════════════════════════════════════════
-function openDemo(){
-  const v=document.getElementById('demoVideo');
-  document.getElementById('demoOv').classList.remove('hid');
-  v.currentTime=0;
-  v.play().catch(()=>{});
-}
-function closeDemo(){
-  const v=document.getElementById('demoVideo');
-  v.pause();
-  document.getElementById('demoOv').classList.add('hid');
-}
-function demoOvClick(e){if(e.target===document.getElementById('demoOv'))closeDemo();}
 function closeSign(){document.getElementById('signOv').classList.add('hid');}
 function signOvClick(e){if(e.target===document.getElementById('signOv'))closeSign();}
 async function handleSignIn(){
@@ -4032,6 +3112,7 @@ async function handleLogout(){
   hideAllViews();
   document.getElementById('homeView').classList.remove('hid');
   window.scrollTo(0,0);
+  openSign();
 }
 
 // ═══════════════════════════════════════════════════
@@ -4300,6 +3381,7 @@ async function gotoBack(){
   else{
     document.getElementById('homeView').classList.remove('hid');
     window.scrollTo(0,0);
+    openSign();
   }
 }
 async function gotoHome(){
@@ -4307,6 +3389,7 @@ async function gotoHome(){
   document.getElementById('appView').classList.add('hid');
   document.getElementById('homeView').classList.remove('hid');
   window.scrollTo(0,0);
+  openSign();
 }
 
 // ═══════════════════════════════════════════════════
@@ -4810,7 +3893,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     hideCtxMenu();
     if(S.armed){clearArmed();toast('Concept deselected','ok');}
-    if(!document.getElementById('demoOv').classList.contains('hid')) closeDemo();
   }
   if(mod&&e.key==='z'){e.preventDefault();undoLast();}
   if(mod&&e.key==='g'){e.preventDefault();generate();}
@@ -4837,44 +3919,6 @@ document.getElementById('taxSel').value='cipc';
 loadBuiltin('cipc');
 document.getElementById('ps').value='2024-01-01';
 document.getElementById('pe').value='2024-12-31';
-
-// ═══════════════════════════════════════════════════
-// HOME PAGE EFFECTS
-// ═══════════════════════════════════════════════════
-(function(){
-  // Cursor glow
-  const glow=document.getElementById('cursor-glow');
-  const hv=document.getElementById('homeView');
-  if(glow&&hv){
-    hv.addEventListener('mousemove',e=>{
-      glow.style.left=e.clientX+'px';
-      glow.style.top=e.clientY+'px';
-    });
-  }
-
-  // 3D mockup tilt on hero mousemove
-  const m3d=document.getElementById('mockup3d');
-  const hero=document.querySelector('.h-hero');
-  if(m3d&&hero){
-    hero.addEventListener('mousemove',e=>{
-      const r=hero.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-0.5;
-      const y=(e.clientY-r.top)/r.height-0.5;
-      m3d.style.transform=`perspective(1200px) rotateY(${-15+x*12}deg) rotateX(${5-y*8}deg)`;
-    });
-    hero.addEventListener('mouseleave',()=>{
-      m3d.style.transform='perspective(1200px) rotateY(-15deg) rotateX(5deg)';
-    });
-  }
-
-  // Scroll reveal with IntersectionObserver
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
-    });
-  },{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-})();
 
 // ═══════════════════════════════════════════════════
 // PAGE LOAD — route to dashboard if signed in
